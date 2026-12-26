@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 import ScreenCaptureKit
 
 // Telas splits each external monitor into two independent "screens":
@@ -615,8 +616,10 @@ enum Onboarding {
 }
 
 struct OnboardingView: View {
-    @State private var accessibility = Permissions.accessibility
-    @State private var screenRecording = Permissions.screenRecording
+    // Select the property wrapper when the Command Line Tools lack the SwiftUI @State macro plugin.
+    private typealias PermissionState = State<Bool>
+    @PermissionState private var accessibility = Permissions.accessibility
+    @PermissionState private var screenRecording = Permissions.screenRecording
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     var body: some View {
